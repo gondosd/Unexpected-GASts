@@ -10,12 +10,19 @@
 #include "FontendFunctionLibrary.h"
 #include "GD_GameplayTags.h"
 #include "Characters/GD_BaseCharacter.h"
+#include "FrontendSettings/FrontendGameUserSettings.h"
 #include "GameFramework/Character.h"
-#include "Subsystems/FrontendAudioSubsystem.h"
 #include "Subsystems/FrontendUISubsystem.h"
 #include "Widgets/Widget_ActivatableWidgetBase.h"
 
 class UEnhancedInputLocalPlayerSubsystem;
+
+void AGD_GameplayPlayerController::BeginPlay()
+{
+	Super::BeginPlay();
+	
+	CachedUserSettings = Cast<UFrontendGameUserSettings>(GEngine->GetGameUserSettings());
+}
 
 void AGD_GameplayPlayerController::SetupInputComponent()
 {
@@ -76,7 +83,9 @@ void AGD_GameplayPlayerController::Look(const FInputActionValue& Value)
 	if (!IsValid(GetPawn())) return;
 	if (!IsAlive()) return;
 	
-	const FVector& LookAxisVector = Value.Get<FVector>();
+	float InvertValue = CachedUserSettings->GetInvertLook() ? -1.f : 1.f;
+	float Sensitivity = CachedUserSettings->GetLookSensitivity();
+	const FVector2D& LookAxisVector = Value.Get<FVector2D>() * Sensitivity * FVector2D(InvertValue, 1.f);
 	
 	AddYawInput(LookAxisVector.X);
 	AddPitchInput(LookAxisVector.Y);

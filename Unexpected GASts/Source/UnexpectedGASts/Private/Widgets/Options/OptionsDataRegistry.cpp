@@ -133,7 +133,7 @@ void UOptionsDataRegistry::InitGameplayCollectionTab()
 
 		GameplayTabCollection->AddChildListData(TestItem);
 	}
-	
+
 	RegisteredOptionsTabCollections.Add(GameplayTabCollection);
 }
 
@@ -227,7 +227,7 @@ void UOptionsDataRegistry::InitAudioCollectionTab()
 		{
 			UListDataObject_StringBool* AllowBackgroundAudio = NewObject<UListDataObject_StringBool>();
 			AllowBackgroundAudio->SetDataID(FName("AllowBackgroundAudio"));
-			AllowBackgroundAudio->SetDataDisplayName(FText::FromString(TEXT("Allow Background Audio.")));
+			AllowBackgroundAudio->SetDataDisplayName(FText::FromString(TEXT("Background Audio.")));
 			AllowBackgroundAudio->SetDescriptionRichText(FText::FromString(TEXT("NOT IMPLEMENTED YET.")));
 			AllowBackgroundAudio->OverrideTrueDisplayText(FText::FromString("Enabled"));
 			AllowBackgroundAudio->OverrideFalseDisplayText(FText::FromString("Disabled"));
@@ -391,7 +391,7 @@ void UOptionsDataRegistry::InitVideoCollectionTab()
 		{
 			UListDataObject_Scalar* ResolutionScale = NewObject<UListDataObject_Scalar>();
 			ResolutionScale->SetDataID(FName("ResolutionScale"));
-			ResolutionScale->SetDataDisplayName(FText::FromString(TEXT("3D Resolution")));
+			ResolutionScale->SetDataDisplayName(FText::FromString(TEXT("Model Resolution")));
 			ResolutionScale->SetDescriptionRichText(GET_DESCRIPTION("ResolutionScaleDescKey"));
 			ResolutionScale->SetDisplayValueRange(TRange<float>(0.f, 1.f));
 			ResolutionScale->SetOutputValueRange(TRange<float>(0.f, 1.f));
@@ -534,6 +534,28 @@ void UOptionsDataRegistry::InitVideoCollectionTab()
 
 			GraphicsCategoryCollection->AddChildListData(VisualEffectsQuality);
 		}
+		
+		//Foliage Quality
+		{
+			UListDataObject_StringInteger* FoliageQuality = NewObject<UListDataObject_StringInteger>();
+			FoliageQuality->SetDataID(FName("FoliageQuality"));
+			FoliageQuality->SetDataDisplayName(FText::FromString(TEXT("FoliageQuality")));
+			FoliageQuality->SetDescriptionRichText(GET_DESCRIPTION("FoliageQualityDescKey"));
+			FoliageQuality->AddIntegerOption(0, FText::FromString(TEXT("Low")));
+			FoliageQuality->AddIntegerOption(1, FText::FromString(TEXT("Medium")));
+			FoliageQuality->AddIntegerOption(2, FText::FromString(TEXT("High")));
+			FoliageQuality->AddIntegerOption(3, FText::FromString(TEXT("Epic")));
+			FoliageQuality->AddIntegerOption(4, FText::FromString(TEXT("Cinematic")));
+			FoliageQuality->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetFoliageQuality));
+			FoliageQuality->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetFoliageQuality));
+			FoliageQuality->SetShouldApplyChangeImmediately(true);
+
+			FoliageQuality->AddEditDependencyData(CreatedOverallQuality);
+			CreatedOverallQuality->AddEditDependencyData(FoliageQuality);
+			//two-way dependency when this is changed, the overall quality has to change also
+
+			GraphicsCategoryCollection->AddChildListData(FoliageQuality);
+		}
 
 		//Reflection Quality
 		{
@@ -657,7 +679,7 @@ void UOptionsDataRegistry::InitControlsCollectionTab()
 		{
 			UListDataObject_StringBool* AllowUIRumble = NewObject<UListDataObject_StringBool>();
 			AllowUIRumble->SetDataID(FName("AllowUIRumble"));
-			AllowUIRumble->SetDataDisplayName(FText::FromString(TEXT("UI Controller Rumble")));
+			AllowUIRumble->SetDataDisplayName(FText::FromString(TEXT("Controller Rumble - UI")));
 			AllowUIRumble->SetDescriptionRichText(GET_DESCRIPTION("UIRumbleDescKey"));
 			AllowUIRumble->OverrideTrueDisplayText(FText::FromString("Enabled"));
 			AllowUIRumble->OverrideFalseDisplayText(FText::FromString("Disabled"));
@@ -674,7 +696,7 @@ void UOptionsDataRegistry::InitControlsCollectionTab()
 		{
 			UListDataObject_StringBool* AllowGameplayRumble = NewObject<UListDataObject_StringBool>();
 			AllowGameplayRumble->SetDataID(FName("AllowGameplayRumble"));
-			AllowGameplayRumble->SetDataDisplayName(FText::FromString(TEXT("Gameplay Controller Rumble")));
+			AllowGameplayRumble->SetDataDisplayName(FText::FromString(TEXT("Controller Rumble - Game")));
 			AllowGameplayRumble->SetDescriptionRichText(GET_DESCRIPTION("GameplayRumbleDescKey"));
 			AllowGameplayRumble->OverrideTrueDisplayText(FText::FromString("Enabled"));
 			AllowGameplayRumble->OverrideFalseDisplayText(FText::FromString("Disabled"));
@@ -697,7 +719,7 @@ void UOptionsDataRegistry::InitControlsCollectionTab()
 			ControllerRumbleIntensity->SetDisplayValueRange(TRange<float>(0.f, 1.f));
 			ControllerRumbleIntensity->SetOutputValueRange(TRange<float>(0.f, 1.f));
 			ControllerRumbleIntensity->SetSliderStepSize(0.01f);
-			ControllerRumbleIntensity->SetDefaultValueFromString(LexToString(0.5f));
+			ControllerRumbleIntensity->SetDefaultValueFromString(LexToString(1.f));
 			ControllerRumbleIntensity->SetDisplayNumericType(ECommonNumericType::Percentage);
 			ControllerRumbleIntensity->SetNumberFormattingOptions(UListDataObject_Scalar::NoDecimal());
 
@@ -724,6 +746,53 @@ void UOptionsDataRegistry::InitControlsCollectionTab()
 			ControllerRumbleIntensity->AddEditDependencyData(CreatedAllowGamePlayRumble);
 			HapticsCategoryCollection->AddChildListData(ControllerRumbleIntensity);
 		}
+	}
+	
+	//LookSettings
+	{
+		UListDataObject_Collection* LookCategoryCollection = NewObject<UListDataObject_Collection>();
+		LookCategoryCollection->SetDataID(FName("LookSettings"));
+		LookCategoryCollection->SetDataDisplayName(FText::FromString(TEXT("Look Settings")));
+
+		ControlsTabCollection->AddChildListData(LookCategoryCollection);
+		
+		// Invert
+		{
+			UListDataObject_StringBool* InvertLook = NewObject<UListDataObject_StringBool>();
+			InvertLook->SetDataID(FName("InvertLook"));
+			InvertLook->SetDataDisplayName(FText::FromString(TEXT("Look Direction")));
+			InvertLook->SetDescriptionRichText(GET_DESCRIPTION("InvertLookDescKey"));
+			InvertLook->OverrideTrueDisplayText(FText::FromString("Inverted"));
+			InvertLook->OverrideFalseDisplayText(FText::FromString("Normal"));
+			InvertLook->SetFalseAsDefaultValue();
+			InvertLook->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetInvertLook));
+			InvertLook->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetInvertLook));
+			InvertLook->SetShouldApplyChangeImmediately(true);
+			
+			LookCategoryCollection->AddChildListData(InvertLook);
+		}
+		
+		//Look Sensitivity
+		{
+			UListDataObject_Scalar* LookSensitivity = NewObject<UListDataObject_Scalar>();
+			LookSensitivity->SetDataID(FName("LookSensitivity"));
+			LookSensitivity->SetDataDisplayName(FText::FromString("Look Sensitivity"));
+			LookSensitivity->SetDescriptionRichText(GET_DESCRIPTION("LookSensitivityDescKey"));
+
+			LookSensitivity->SetDisplayValueRange(TRange<float>(0.f, 1.f));
+			LookSensitivity->SetOutputValueRange(TRange<float>(0.1f, 1.9f));
+			LookSensitivity->SetSliderStepSize(0.01f);
+			LookSensitivity->SetDefaultValueFromString(LexToString(1.f));
+			LookSensitivity->SetDisplayNumericType(ECommonNumericType::Percentage);
+			LookSensitivity->SetNumberFormattingOptions(UListDataObject_Scalar::NoDecimal());
+
+			LookSensitivity->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetLookSensitivity));
+			LookSensitivity->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetLookSensitivity));
+			LookSensitivity->SetShouldApplyChangeImmediately(false);
+			
+			LookCategoryCollection->AddChildListData(LookSensitivity);
+		}
+		
 	}
 
 	RegisteredOptionsTabCollections.Add(ControlsTabCollection);
@@ -766,7 +835,7 @@ void UOptionsDataRegistry::InitKeyBindingsCollectionTab(ULocalPlayer* InOwningLo
 
 	//Inputs
 	{
-		for (const TTuple<FString, TObjectPtr<UEnhancedPlayerMappableKeyProfile>>& ProfilePair : EIUserSettings->GetAllAvailableKeyProfiles())
+		for (const TPair<FString, TObjectPtr<UEnhancedPlayerMappableKeyProfile>>& ProfilePair : EIUserSettings->GetAllAvailableKeyProfiles())
 		{
 			TObjectPtr<UEnhancedPlayerMappableKeyProfile> MappableKeyProfile = ProfilePair.Value;
 			check(MappableKeyProfile);

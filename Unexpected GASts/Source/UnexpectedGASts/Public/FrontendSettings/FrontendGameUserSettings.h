@@ -45,6 +45,15 @@ public:
 	UFUNCTION()
 	FORCEINLINE void SetAllowGameplayControllerRumble(const bool bInAllowRumble) { bAllowGameplayControllerRumble = bInAllowRumble; }
 
+	UFUNCTION()
+	FORCEINLINE bool GetInvertLook() const { return bInvertLook; }
+	UFUNCTION()
+	FORCEINLINE void SetInvertLook(const bool bInInvertLook) { bInvertLook = bInInvertLook; }
+	UFUNCTION()
+	FORCEINLINE float GetLookSensitivity() const { return LookSensitivity; }
+	UFUNCTION()
+	FORCEINLINE void SetLookSensitivity(const float InLookSensitivity) { LookSensitivity = InLookSensitivity; }
+
 	//******** Gameplay Collection Tab **********/////
 
 
@@ -99,6 +108,13 @@ private:
 
 	UPROPERTY(config)
 	bool bAllowGameplayControllerRumble;
+
+	UPROPERTY(config)
+	bool bInvertLook = false;
+
+	UPROPERTY(config)
+	float LookSensitivity = 1.f;
+
 	//******** Gameplay Collection Tab **********/////
 
 	//******** Audio Collection Tab **********/////

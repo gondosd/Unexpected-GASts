@@ -7,6 +7,7 @@
 #include "GD_GameplayPlayerController.generated.h"
 
 
+class UFrontendGameUserSettings;
 struct FGameplayTag;
 class UInputMappingContext;
 class UInputAction;
@@ -18,9 +19,13 @@ class UNEXPECTEDGASTS_API AGD_GameplayPlayerController : public AGD_PlayerContro
 	GENERATED_BODY()
 
 protected:
+	virtual void BeginPlay() override;
 	virtual void SetupInputComponent() override;
 
 private:
+	UPROPERTY(Transient)
+	TObjectPtr<UFrontendGameUserSettings> CachedUserSettings;
+	
 	
 	UPROPERTY(EditDefaultsOnly, Category = "GD|Input|Movement")
 	TObjectPtr<UInputAction> JumpAction;
