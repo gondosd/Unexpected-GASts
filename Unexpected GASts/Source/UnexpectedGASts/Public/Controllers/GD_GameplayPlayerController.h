@@ -68,7 +68,7 @@ private:
 	void Dash();
 	void Emote();
 	void Resurrect();
-	void ActivateAbility(const FGameplayTag& AbilityTag) const;
+	void ActivateAbility(const FGameplayTag& AbilityTag, const bool bForceEvenIfDead = false) const;
 	
 	bool IsAlive()const;
 	

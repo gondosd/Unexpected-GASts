@@ -74,7 +74,7 @@ void AGD_PlayerCharacter::PossessedBy(AController* NewController)
 	UGD_AttributeSet* AttributeSet = Cast<UGD_AttributeSet>(GetAttributeSet());
 	if (!AttributeSet) return;
 	
-	GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(AttributeSet->GetHealthAttribute()).AddUObject(this, &ThisClass::OnHealthChanged);
+	//GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(AttributeSet->GetHealthAttribute()).AddUObject(this, &ThisClass::OnHealthChanged);
 }
 
 void AGD_PlayerCharacter::OnRep_PlayerState()
@@ -90,5 +90,5 @@ void AGD_PlayerCharacter::OnRep_PlayerState()
 	UGD_AttributeSet* AttributeSet = Cast<UGD_AttributeSet>(GetAttributeSet());
 	if (!AttributeSet) return;
 	
-	GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(AttributeSet->GetHealthAttribute()).AddUObject(this, &ThisClass::OnHealthChanged);
+	//GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(AttributeSet->GetHealthAttribute()).AddUObject(this, &ThisClass::OnHealthChanged);
 }

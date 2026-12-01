@@ -4,8 +4,8 @@
 #include "Characters/GD_BaseCharacter.h"
 
 #include "AbilitySystemComponent.h"
+#include "GD_GameplayTags.h"
 #include "Characters/Components/GD_CharacterWidgetComponent.h"
-#include "Net/UnrealNetwork.h"
 
 namespace GASActorTags
 {
@@ -37,12 +37,12 @@ void AGD_BaseCharacter::NotifyControllerChanged()
 	}
 }
 
-void AGD_BaseCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
-{
-	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
-	
-	DOREPLIFETIME(ThisClass, bAlive);
-}
+// void AGD_BaseCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+// {
+// 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+// 	//bAlive is being replaced by a gameplaytag on the ASC
+// 	DOREPLIFETIME(ThisClass, bAlive);
+// }
 
 UAbilitySystemComponent* AGD_BaseCharacter::GetAbilitySystemComponent() const
 {
@@ -71,15 +71,11 @@ void AGD_BaseCharacter::InitializeAttributes(TSubclassOf<UGameplayEffect> Effect
 	GetAbilitySystemComponent()->ApplyGameplayEffectSpecToSelf(*SpecHandle.Data.Get());
 }
 
-void AGD_BaseCharacter::OnHealthChanged(const FOnAttributeChangeData& AttributeChangeData)
+bool AGD_BaseCharacter::IsAlive() const
 {
-	if (AttributeChangeData.NewValue < 0.f)
-		HandleDeath();
-}
-
-void AGD_BaseCharacter::HandleDeath()
-{
-	bAlive = false;
+	const UAbilitySystemComponent* ASC = GetAbilitySystemComponent();
+	
+	return ASC && !ASC->HasMatchingGameplayTag(GASTags::States::Dead);
 }
 
 void AGD_BaseCharacter::ResetAttributes()
@@ -90,7 +86,3 @@ void AGD_BaseCharacter::ResetAttributes()
 	
 }
 
-void AGD_BaseCharacter::HandleRespawn()
-{
-	bAlive = true;
-}

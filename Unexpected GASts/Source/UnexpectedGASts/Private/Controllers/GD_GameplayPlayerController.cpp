@@ -81,7 +81,6 @@ void AGD_GameplayPlayerController::Move(const FInputActionValue& Value)
 void AGD_GameplayPlayerController::Look(const FInputActionValue& Value)
 {
 	if (!IsValid(GetPawn())) return;
-	if (!IsAlive()) return;
 	
 	float InvertValue = CachedUserSettings->GetInvertLook() ? -1.f : 1.f;
 	float Sensitivity = CachedUserSettings->GetLookSensitivity();
@@ -144,7 +143,7 @@ void AGD_GameplayPlayerController::Emote()
 
 void AGD_GameplayPlayerController::Resurrect()
 {
-	ActivateAbility(GASTags::Abilities::Resurrect);
+	ActivateAbility(GASTags::Abilities::Resurrect, true);
 }
 
 void AGD_GameplayPlayerController::Dash()
@@ -152,9 +151,9 @@ void AGD_GameplayPlayerController::Dash()
 	ActivateAbility(GASTags::Abilities::Dash);
 }
 
-void AGD_GameplayPlayerController::ActivateAbility(const FGameplayTag& AbilityTag) const
+void AGD_GameplayPlayerController::ActivateAbility(const FGameplayTag& AbilityTag, const bool bForceEvenIfDead) const
 {
-	if (!IsAlive()) return;
+	if (!IsAlive() && !bForceEvenIfDead) return;
 	UAbilitySystemComponent* ASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(GetPawn());
 	if (!ASC) return;
 	

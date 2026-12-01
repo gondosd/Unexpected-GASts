@@ -30,16 +30,12 @@ public:
 	AGD_BaseCharacter();
 	virtual void NotifyControllerChanged() override;
 
-	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+	//virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 	virtual UAttributeSet* GetAttributeSet() const { return nullptr; }
 
-	FORCEINLINE bool IsAlive() const { return bAlive; }
-	FORCEINLINE void SetAlive(bool bAliveStatus) { bAlive = bAliveStatus; }
-
-	UFUNCTION(BlueprintCallable, Category = "GAS|Death")
-	virtual void HandleRespawn();
+	bool IsAlive() const;
 	
 	UFUNCTION(BlueprintCallable, Category = "GAS|Attributes")
 	void ResetAttributes();
@@ -50,9 +46,6 @@ public:
 protected:
 	void GiveStartupAbilities();
 	void InitializeAttributes(TSubclassOf<UGameplayEffect> EffectsToInitializeFrom);
-	
-	void OnHealthChanged(const FOnAttributeChangeData& AttributeChangeData);
-	virtual void HandleDeath();
 
 public:
 	UPROPERTY(BlueprintAssignable)
@@ -72,7 +65,4 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "GAS|Attributes")
 	TObjectPtr<UGD_CharacterWidgetComponent> AttributeWidget;
 	
-	//TODO: remove this, because i want GameplayTags to use for this
-	UPROPERTY(BlueprintReadOnly, meta = (AllowPrivateAccess = true), Replicated)
-	bool bAlive = true;
 };
