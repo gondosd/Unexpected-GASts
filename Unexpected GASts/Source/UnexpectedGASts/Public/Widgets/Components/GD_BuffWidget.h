@@ -20,7 +20,6 @@ class UNEXPECTEDGASTS_API UGD_BuffWidget : public UGD_StatusWidget
 protected:
 	virtual void NativeConstruct() override;
 	virtual void NativeDestruct() override;
-	
 	virtual void InitializeWidget(UAbilitySystemComponent* ASC, UAttributeSet* AS) override;
 	
 	UFUNCTION(BlueprintImplementableEvent, meta = (DisplayName = "On Tag Change"))

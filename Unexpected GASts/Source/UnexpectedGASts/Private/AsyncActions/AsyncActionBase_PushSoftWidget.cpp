@@ -37,6 +37,13 @@ void UAsyncActionBase_PushSoftWidget::Activate()
 {
 	UFrontendUISubsystem* FrontendUISubsystem = UFrontendUISubsystem::Get(CachedOwningWorld.Get());
 
+	if (!FrontendUISubsystem)
+	{
+		UE_LOG(LogTemp, Error, TEXT("PushSoftWidget: no FrontendUISubsystem"));
+		SetReadyToDestroy();
+		return;
+	}
+	
 	FrontendUISubsystem->PushSoftWidgetToStackAsync(CachedWidgetStackTag, CachedSoftWidgetClass,
 	                                                [this](EAsyncPushWidgetState InPushState,
 	                                                       UWidget_ActivatableWidgetBase* PushedWidget)

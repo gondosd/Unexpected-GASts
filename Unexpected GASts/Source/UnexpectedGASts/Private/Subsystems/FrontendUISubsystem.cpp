@@ -20,7 +20,7 @@ UFrontendUISubsystem* UFrontendUISubsystem::Get(const UObject* WorldContextObjec
 		UWorld* World = GEngine->GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::Assert);
 		return UGameInstance::GetSubsystem<UFrontendUISubsystem>(World->GetGameInstance());
 	}
-
+	
 	return nullptr;
 }
 
@@ -52,11 +52,11 @@ void UFrontendUISubsystem::PushSoftWidgetToStackAsync(const FGameplayTag& InWidg
                                                       AsyncPushStateCallback)
 {
 	check(!InSoftWidgetClass.IsNull());
-
+	
 	UAssetManager::Get().GetStreamableManager().RequestAsyncLoad(
 		InSoftWidgetClass.ToSoftObjectPath(),
 		FStreamableDelegate::CreateLambda(
-			[InSoftWidgetClass, this, InWidgetStackTag, AsyncPushStateCallback]()
+			[InSoftWidgetClass,this, InWidgetStackTag, AsyncPushStateCallback]()
 			{
 				UClass* LoadedWidgetClass = InSoftWidgetClass.Get();
 				check(LoadedWidgetClass && CreatedPrimaryLayout);
