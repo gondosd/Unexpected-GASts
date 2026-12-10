@@ -44,11 +44,6 @@ void AGD_BaseCharacter::NotifyControllerChanged()
 // 	DOREPLIFETIME(ThisClass, bAlive);
 // }
 
-UAbilitySystemComponent* AGD_BaseCharacter::GetAbilitySystemComponent() const
-{
-	return nullptr;
-}
-
 void AGD_BaseCharacter::GiveStartupAbilities()
 {
 	if (!GetAbilitySystemComponent()) return;

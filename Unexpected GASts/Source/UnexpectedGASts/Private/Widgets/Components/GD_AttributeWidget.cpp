@@ -31,7 +31,7 @@ void UGD_AttributeWidget::BindAttributeChanges(UAbilitySystemComponent* ASC, con
 
 void UGD_AttributeWidget::AttributePairChanged(const float OldValue)
 {
-	const float InitAttributeValue = AttributeMap.Value.GetNumericValue(GAS_Character.Get()->GetAttributeSet());
-	const float InitMaxAttributeValue = AttributeMap.MaxValue.GetNumericValue(GAS_Character.Get()->GetAttributeSet());
+	const float InitAttributeValue = AttributeMap.Value.GetNumericValue(GAS_Owner.Get()->GetAttributeSet());
+	const float InitMaxAttributeValue = AttributeMap.MaxValue.GetNumericValue(GAS_Owner.Get()->GetAttributeSet());
 	BP_OnAttributeChange(InitAttributeValue, InitMaxAttributeValue, OldValue);
 }

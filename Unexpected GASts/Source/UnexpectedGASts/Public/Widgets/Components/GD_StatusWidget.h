@@ -7,9 +7,10 @@
 #include "GD_StatusWidget.generated.h"
 
 
+class IGD_GASInterface;
 class UAttributeSet;
 class UAbilitySystemComponent;
-class AGD_BaseCharacter;
+//class AGD_BaseCharacter;
 
 UCLASS()
 class UNEXPECTEDGASTS_API UGD_StatusWidget : public UCommonUserWidget
@@ -25,8 +26,8 @@ protected:
 	bool IsASCInitialized() const;
 
 public:
-	FORCEINLINE void SetGAS_Character(const TWeakObjectPtr<AGD_BaseCharacter>& InGASCharacter) { GAS_Character = InGASCharacter; }
+	FORCEINLINE void SetGAS_Owner(const TWeakInterfacePtr<IGD_GASInterface>& InGAS_Owner) { GAS_Owner = InGAS_Owner; }
 
 protected:
-	TWeakObjectPtr<AGD_BaseCharacter> GAS_Character; //We can get the attributes from it, what to follow
+	TWeakInterfacePtr<IGD_GASInterface> GAS_Owner; //We can get the attributes from it, what to follow
 };

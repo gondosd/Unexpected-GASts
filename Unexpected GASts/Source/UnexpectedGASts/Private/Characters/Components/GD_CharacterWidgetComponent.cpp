@@ -21,7 +21,7 @@ void UGD_CharacterWidgetComponent::InitWidget()
 		if (UGD_StatusWidget* AttributeWidget = Cast<UGD_StatusWidget>(NewWidget))
 		{
 			// has to be injected before NativeConstruct runs
-			AttributeWidget->SetGAS_Character(Cast<AGD_BaseCharacter>(GetOwner()));
+			AttributeWidget->SetGAS_Owner(Cast<IGD_GASInterface>(GetOwner()));
 		}
 		else
 		{
@@ -30,7 +30,7 @@ void UGD_CharacterWidgetComponent::InitWidget()
 			{
 				if (UGD_StatusWidget* AttributeWidget = Cast<UGD_StatusWidget>(ChildWidget))
 				{
-					AttributeWidget->SetGAS_Character(Cast<AGD_BaseCharacter>(GetOwner()));
+					AttributeWidget->SetGAS_Owner(Cast<IGD_GASInterface>(GetOwner()));
 				}
 			});
 		}

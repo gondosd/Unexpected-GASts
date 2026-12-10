@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "AbilitySystemInterface.h"
 #include "GameFramework/Character.h"
+#include "Interfaces/GD_GASInterface.h"
 #include "GD_BaseCharacter.generated.h"
 
 class UGD_CharacterWidgetComponent;
@@ -19,10 +20,10 @@ class UAttributeSet;
 class UGameplayEffect;
 class UGameplayAbility;
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FASCInitialized, UAbilitySystemComponent*, ASC, UAttributeSet*, AS);
+//DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FASCInitialized, UAbilitySystemComponent*, ASC, UAttributeSet*, AS);
 
 UCLASS(Abstract)
-class UNEXPECTEDGASTS_API AGD_BaseCharacter : public ACharacter, public IAbilitySystemInterface
+class UNEXPECTEDGASTS_API AGD_BaseCharacter : public ACharacter, public IGD_GASInterface
 {
 	GENERATED_BODY()
 
@@ -32,8 +33,9 @@ public:
 
 	//virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
-	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
+	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override { return nullptr; }
 	virtual UAttributeSet* GetAttributeSet() const { return nullptr; }
+	virtual FASCInitialized& GetASCInitializedDelegate() override {return OnASCInitialized;}
 
 	bool IsAlive() const;
 	

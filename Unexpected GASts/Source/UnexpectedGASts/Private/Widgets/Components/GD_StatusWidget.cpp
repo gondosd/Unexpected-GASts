@@ -10,13 +10,14 @@ void UGD_StatusWidget::NativeConstruct()
 	Super::NativeConstruct();
 	
 	//If there is no other Character given, the Local Player Character is the fallback
-	if (!GAS_Character.IsValid())
-		GAS_Character = Cast<AGD_BaseCharacter>(GetOwningPlayerPawn());
+	if (!GAS_Owner.IsValid())
+		GAS_Owner = Cast<IGD_GASInterface>(GetOwningPlayerPawn());
 
 	if (IsASCInitialized())
-		InitializeWidget(GAS_Character.Get()->GetAbilitySystemComponent(), GAS_Character.Get()->GetAttributeSet());
+		InitializeWidget(GAS_Owner.Get()->GetAbilitySystemComponent(), GAS_Owner.Get()->GetAttributeSet());
 	else
-		GAS_Character->OnASCInitialized.AddDynamic(this, &ThisClass::InitializeWidget);
+		GAS_Owner->GetASCInitializedDelegate().AddDynamic(this, &ThisClass::InitializeWidget);
+		//GAS_Character->OnASCInitialized.AddDynamic(this, &ThisClass::InitializeWidget);
 }
 
 void UGD_StatusWidget::InitializeWidget(UAbilitySystemComponent* ASC, UAttributeSet* AS)
@@ -26,5 +27,5 @@ void UGD_StatusWidget::InitializeWidget(UAbilitySystemComponent* ASC, UAttribute
 
 bool UGD_StatusWidget::IsASCInitialized() const
 {
-	return GAS_Character.Get()->GetAbilitySystemComponent() && GAS_Character.Get()->GetAttributeSet();
+	return GAS_Owner.Get()->GetAbilitySystemComponent() && GAS_Owner.Get()->GetAttributeSet();
 }
