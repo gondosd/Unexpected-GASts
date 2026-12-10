@@ -39,22 +39,24 @@ protected:
 	
 	void InitializeAttributes(TSubclassOf<UGameplayEffect> EffectsToInitializeFrom);
 
-public:
-	UPROPERTY(BlueprintAssignable)
-	FASCInitialized OnASCInitialized;
-
-protected:
-	UPROPERTY(EditDefaultsOnly, Category = "GAS|Effects")
-	TSubclassOf<UGameplayEffect> InitializeAttributeEffect;
-
 private:	
+	UPROPERTY(VisibleAnywhere)
+	TObjectPtr<UStaticMeshComponent> StaticMesh;
+	
 	UPROPERTY(VisibleAnywhere, Category = "GAS|Attributes")
 	TObjectPtr<UGD_CharacterWidgetComponent> AttributeWidget;
+	
+	UPROPERTY(BlueprintAssignable)
+	FASCInitialized OnASCInitialized;
 	
 	UPROPERTY(VisibleAnywhere, Category = "GAS|Abilities")
 	TObjectPtr<UAbilitySystemComponent> AbilitySystemComponent;
 	
 	UPROPERTY()
 	TObjectPtr<UAttributeSet> AttributeSet;
+	
+protected:
+	UPROPERTY(EditDefaultsOnly, Category = "GAS|Effects")
+	TSubclassOf<UGameplayEffect> InitializeAttributeEffect;
 	
 };

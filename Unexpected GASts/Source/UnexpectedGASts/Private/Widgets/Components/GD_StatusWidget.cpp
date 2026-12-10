@@ -17,7 +17,6 @@ void UGD_StatusWidget::NativeConstruct()
 		InitializeWidget(GAS_Owner.Get()->GetAbilitySystemComponent(), GAS_Owner.Get()->GetAttributeSet());
 	else
 		GAS_Owner->GetASCInitializedDelegate().AddDynamic(this, &ThisClass::InitializeWidget);
-		//GAS_Character->OnASCInitialized.AddDynamic(this, &ThisClass::InitializeWidget);
 }
 
 void UGD_StatusWidget::InitializeWidget(UAbilitySystemComponent* ASC, UAttributeSet* AS)

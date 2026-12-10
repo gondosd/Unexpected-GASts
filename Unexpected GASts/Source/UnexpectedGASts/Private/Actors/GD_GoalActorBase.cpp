@@ -16,6 +16,9 @@ AGD_GoalActorBase::AGD_GoalActorBase()
 	PrimaryActorTick.bCanEverTick = false;
 	bReplicates = true;
 	
+	StaticMesh = CreateDefaultSubobject<UStaticMeshComponent>("Static Mesh");
+	SetRootComponent(StaticMesh);
+	
 	AttributeWidget = CreateDefaultSubobject<UGD_CharacterWidgetComponent>("AttributeWidget");
 	AttributeWidget->SetupAttachment(GetRootComponent());
 	AttributeWidget->SetWidgetSpace(EWidgetSpace::Screen);

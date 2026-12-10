@@ -10,7 +10,6 @@
 class IGD_GASInterface;
 class UAttributeSet;
 class UAbilitySystemComponent;
-//class AGD_BaseCharacter;
 
 UCLASS()
 class UNEXPECTEDGASTS_API UGD_StatusWidget : public UCommonUserWidget

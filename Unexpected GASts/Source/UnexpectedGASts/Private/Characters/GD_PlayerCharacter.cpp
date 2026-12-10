@@ -68,14 +68,8 @@ void AGD_PlayerCharacter::PossessedBy(AController* NewController)
 	//this runs on server
 	GetAbilitySystemComponent()->InitAbilityActorInfo(GetPlayerState(), this);
 	GetASCInitializedDelegate().Broadcast(GetAbilitySystemComponent(), GetAttributeSet());
-	//OnASCInitialized.Broadcast(GetAbilitySystemComponent(), GetAttributeSet());
 	GiveStartupAbilities();
 	InitializeAttributes(InitializeAttributeEffect);
-	
-	//UGD_AttributeSet* AttributeSet = Cast<UGD_AttributeSet>(GetAttributeSet());
-	//if (!AttributeSet) return;
-	
-	//GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(AttributeSet->GetHealthAttribute()).AddUObject(this, &ThisClass::OnHealthChanged);
 }
 
 void AGD_PlayerCharacter::OnRep_PlayerState()
@@ -87,10 +81,4 @@ void AGD_PlayerCharacter::OnRep_PlayerState()
 	//this runs on clients
 	GetAbilitySystemComponent()->InitAbilityActorInfo(GetPlayerState(), this);
 	GetASCInitializedDelegate().Broadcast(GetAbilitySystemComponent(), GetAttributeSet());
-	//OnASCInitialized.Broadcast(GetAbilitySystemComponent(), GetAttributeSet());
-	
-	UGD_AttributeSet* AttributeSet = Cast<UGD_AttributeSet>(GetAttributeSet());
-	if (!AttributeSet) return;
-	
-	//GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(AttributeSet->GetHealthAttribute()).AddUObject(this, &ThisClass::OnHealthChanged);
 }

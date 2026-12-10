@@ -20,7 +20,6 @@ class UAttributeSet;
 class UGameplayEffect;
 class UGameplayAbility;
 
-//DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FASCInitialized, UAbilitySystemComponent*, ASC, UAttributeSet*, AS);
 
 UCLASS(Abstract)
 class UNEXPECTEDGASTS_API AGD_BaseCharacter : public ACharacter, public IGD_GASInterface
@@ -50,8 +49,6 @@ protected:
 	void InitializeAttributes(TSubclassOf<UGameplayEffect> EffectsToInitializeFrom);
 
 public:
-	UPROPERTY(BlueprintAssignable)
-	FASCInitialized OnASCInitialized;
 	
 	UPROPERTY(EditAnywhere, Category = "GAS|AI")
 	float SearchRange = 1000.f;
@@ -61,6 +58,9 @@ protected:
 	TSubclassOf<UGameplayEffect> InitializeAttributeEffect;
 
 private:
+	UPROPERTY(BlueprintAssignable)
+	FASCInitialized OnASCInitialized;
+	
 	UPROPERTY(EditDefaultsOnly, Category = "GAS|Abilities")
 	TArray<TSubclassOf<UGameplayAbility>> Abilities;
 	
