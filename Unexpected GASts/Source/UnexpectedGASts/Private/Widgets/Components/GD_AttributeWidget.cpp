@@ -22,7 +22,7 @@ void UGD_AttributeWidget::InitializeWidget(UAbilitySystemComponent* ASC, UAttrib
 
 void UGD_AttributeWidget::BindAttributeChanges(UAbilitySystemComponent* ASC, const FGameplayAttribute& Attribute)
 {
-	ASC->GetGameplayAttributeValueChangeDelegate(Attribute).AddLambda(
+	ASC->GetGameplayAttributeValueChangeDelegate(Attribute).AddWeakLambda(this, 
 		[this ](const FOnAttributeChangeData& AttributeChangeData)
 		{
 			AttributePairChanged(AttributeChangeData.OldValue);

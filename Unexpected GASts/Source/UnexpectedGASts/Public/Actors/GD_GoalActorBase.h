@@ -39,6 +39,10 @@ protected:
 	
 	void InitializeAttributes(TSubclassOf<UGameplayEffect> EffectsToInitializeFrom);
 
+public:
+	UPROPERTY(EditAnywhere, Category = "Spawning")
+	TArray<APlayerStart*> SpawnPoints;
+	
 private:	
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UStaticMeshComponent> StaticMesh;
