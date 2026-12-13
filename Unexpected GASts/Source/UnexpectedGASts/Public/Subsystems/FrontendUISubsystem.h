@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
-#include "FrontendTypes/FrontendEnumTypes.h"
+#include "FrontendTypes/GD_EnumTypes.h"
 #include "FrontendUISubsystem.generated.h"
 
 class UWidget_PrimaryLayout;

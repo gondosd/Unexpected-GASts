@@ -6,7 +6,7 @@
 #include "EnhancedActionKeyMapping.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputMappingContext.h"
-#include "FrontendTypes/FrontendEnumTypes.h"
+#include "FrontendTypes/GD_EnumTypes.h"
 #include "Input/CommonBoundActionBar.h"
 #include "Subsystems/FrontendHapticsSubsystem.h"
 #include "UserSettings/EnhancedInputUserSettings.h"

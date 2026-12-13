@@ -4,10 +4,13 @@
 
 #include "CoreMinimal.h"
 #include "AbilitySystemInterface.h"
+#include "FrontendTypes/GD_EnumTypes.h"
 #include "GameFramework/Actor.h"
 #include "Interfaces/GD_GASInterface.h"
 #include "GD_GoalActorBase.generated.h"
 
+enum class ETeamType : uint8;
+class APlayerStart;
 class UGameplayEffect;
 class UGD_CharacterWidgetComponent;
 class UAttributeSet;
@@ -40,6 +43,9 @@ protected:
 	void InitializeAttributes(TSubclassOf<UGameplayEffect> EffectsToInitializeFrom);
 
 public:
+	UPROPERTY(EditAnywhere, Category = "Spawning")
+	ETeamType TeamType = ETeamType::Unknown;
+	
 	UPROPERTY(EditAnywhere, Category = "Spawning")
 	TArray<APlayerStart*> SpawnPoints;
 	

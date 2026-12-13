@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "FrontendSettings/FrontendGameUserSettings.h"
-#include "FrontendTypes/FrontendEnumTypes.h"
+#include "FrontendTypes/GD_EnumTypes.h"
 #include "Subsystems/LocalPlayerSubsystem.h"
 #include "FrontendHapticsSubsystem.generated.h"
 

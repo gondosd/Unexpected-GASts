@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Kismet/BlueprintAsyncActionBase.h"
-#include "FrontendTypes/FrontendEnumTypes.h"
+#include "FrontendTypes/GD_EnumTypes.h"
 #include "AsyncAction_Push_ConfirmScreen.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnConfirmScreenButtonClickedDelegate, EConfirmScreenButtonType, ClickedButtonType);

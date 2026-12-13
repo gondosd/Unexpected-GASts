@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Widgets/Widget_ActivatableWidgetBase.h"
-#include "FrontendTypes/FrontendEnumTypes.h"
+#include "FrontendTypes/GD_EnumTypes.h"
 #include "Widget_ConfirmScreen.generated.h"
 
 class UDynamicEntryBox;

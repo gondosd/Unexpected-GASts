@@ -37,6 +37,9 @@ void AGD_GoalActorBase::BeginPlay()
 	Super::BeginPlay();
 	
 	if (!GetAbilitySystemComponent() || !HasAuthority()) return;
+	
+	checkf(TeamType != ETeamType::Unknown, TEXT("Unexpected Team Type"));
+	checkf(!SpawnPoints.IsEmpty(), TEXT("There are no SpawnPoints for this Actor"));
 
 	//this runs on server
 	GetAbilitySystemComponent()->InitAbilityActorInfo(this, this);

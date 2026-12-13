@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "AnalogSlider.h"
-#include "FrontendTypes/FrontendEnumTypes.h"
+#include "FrontendTypes/GD_EnumTypes.h"
 #include "Widgets/Widget_ActivatableWidgetBase.h"
 #include "Widget_OptionsScreen.generated.h"
 

@@ -3,9 +3,9 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "FrontendTypes/FrontendEnumTypes.h"
+#include "FrontendTypes/GD_EnumTypes.h"
 #include "UObject/Object.h"
-#include "FrontendTypes/FrontendStructTypes.h"
+#include "FrontendTypes/GD_StructTypes.h"
 #include "ListDataObject_Base.generated.h"
 
 //This is a macro for setters\getters

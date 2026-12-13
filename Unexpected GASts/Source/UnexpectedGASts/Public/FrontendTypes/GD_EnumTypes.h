@@ -31,8 +31,17 @@ enum class EOptionsListDataModifiedReason: uint8
 UENUM(BlueprintType)
 enum class ERumbleType: uint8
 {
-	Max,
 	Menu,
 	Gameplay,
+	Max UMETA(Hidden),
+	Unknown UMETA(Hidden)
+};
+
+UENUM(BlueprintType)
+enum class ETeamType: uint8
+{
+	RedTeam,
+	BlueTeam,
+	Max UMETA(Hidden),
 	Unknown UMETA(Hidden)
 };

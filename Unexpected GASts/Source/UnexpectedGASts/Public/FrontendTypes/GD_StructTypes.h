@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "FrontendStructTypes.generated.h"
+#include "GD_StructTypes.generated.h"
 
 USTRUCT()
 struct FOptionsDataEditConditionsDescriptor
