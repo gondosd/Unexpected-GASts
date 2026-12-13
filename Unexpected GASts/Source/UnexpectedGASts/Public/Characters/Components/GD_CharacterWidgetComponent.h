@@ -16,4 +16,11 @@ public:
 	UGD_CharacterWidgetComponent();
 	
 	virtual void InitWidget() override;
+
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+	
+private:
+	
+	UPROPERTY(EditDefaultsOnly, Category = "GAS|Attributes")
+	float VisibilityDistance = 1000.f;
 };

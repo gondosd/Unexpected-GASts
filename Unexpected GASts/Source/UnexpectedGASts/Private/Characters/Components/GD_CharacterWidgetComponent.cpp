@@ -5,11 +5,12 @@
 
 #include "Blueprint/WidgetTree.h"
 #include "Characters/GD_BaseCharacter.h"
+#include "Kismet/GameplayStatics.h"
 #include "Widgets/Components/GD_StatusWidget.h"
 
 UGD_CharacterWidgetComponent::UGD_CharacterWidgetComponent()
 {
-	PrimaryComponentTick.bCanEverTick = false;
+	PrimaryComponentTick.bCanEverTick = true;
 }
 
 void UGD_CharacterWidgetComponent::InitWidget()
@@ -17,7 +18,7 @@ void UGD_CharacterWidgetComponent::InitWidget()
 	if (!GetWidget() && WidgetClass && GetWorld() && !GetWorld()->IsNetMode(NM_DedicatedServer))
 	{
 		UUserWidget* NewWidget = CreateWidget<UUserWidget>(GetWorld(), WidgetClass);
-		
+
 		if (UGD_StatusWidget* AttributeWidget = Cast<UGD_StatusWidget>(NewWidget))
 		{
 			// has to be injected before NativeConstruct runs
@@ -39,4 +40,24 @@ void UGD_CharacterWidgetComponent::InitWidget()
 	}
 
 	Super::InitWidget();
+}
+
+void UGD_CharacterWidgetComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+{
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+
+	bool bIsVisible = true;
+
+	if (const APawn* PlayerPawn = UGameplayStatics::GetPlayerPawn(this, 0))
+	{
+		const FVector LocalPlayerLoc = PlayerPawn->GetActorLocation();
+		const FVector OwnerLoc = GetOwner()->GetActorLocation();
+		
+		const float VisibilitySqr = VisibilityDistance * VisibilityDistance;
+		const float DistSqr = FVector::DistSquared(OwnerLoc, LocalPlayerLoc);
+
+		bIsVisible = (DistSqr <= VisibilitySqr);
+	}
+
+	SetVisibility(bIsVisible);
 }
